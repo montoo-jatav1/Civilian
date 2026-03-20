@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civilian Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ✅ EmailJS Library (Email bhejne ke liye) -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #2B1800;
+  --bg2: #1a2e00;
+  --surface: #FFF8EE;
+  --surface2: black;
+  --gold: #C8860A;
+  --gold-light: #F0AA30;
+  --gold-dim: rgba(200,134,10,0.10);
+  --text: #1C1208;
+  --muted: rgba(28,18,8,0.5);
+  --border: rgba(200,134,10,0.25);
+  --white: #FFFDF7;
+  --radius: 14px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--surface); font-family: 'Outfit', sans-serif; color: var(--text); min-height: 100vh; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #1a1008;
+  border-bottom: 3px solid var(--gold);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--gold-light);
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span { font-style: italic; color: rgba(255,255,255,0.7); font-weight: 400; font-size: 1rem; }
+.nav-links { display: flex; gap: 2px; }
+.nav-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none; font-size: 13.5px; font-weight: 500;
+  padding: 8px 14px; border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); background: rgba(200,134,10,0.12); }
+.nav-links a.active { color: var(--gold-light); }
+.nav-cta { background: var(--gold) !important; color: #fff !important; border-radius: 100px !important; font-weight: 600 !important; }
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--text) !important; }
+@media (max-width: 600px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+/* HERO */
+.hero-section {
+  background: linear-gradient(135deg, var(--bg) 0%, #4A3018 50%, var(--bg2) 100%);
+  padding: 5rem 2rem 4rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(200,134,10,0.12) 0%, transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(200,134,10,0.08) 0%, transparent 50%);
+}
+.hero-inner { position: relative; max-width: 700px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block; font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold-light);
+  border: 1px solid rgba(200,134,10,0.35); padding: 6px 20px;
+  border-radius: 100px; margin-bottom: 1.5rem;
+  animation: fadeDown 0.7s ease both;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 700;
+  color: #fff; line-height: 1;
+  animation: fadeDown 0.7s 0.1s ease both;
+}
+.hero-title em { color: var(--gold-light); font-style: italic; }
+.hero-sub {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.05rem; color: rgba(255,255,255,0.6);
+  margin-top: 1rem; animation: fadeDown 0.7s 0.2s ease both;
+}
+.hero-divider {
+  display: flex; align-items: center; gap: 1rem;
+  max-width: 280px; margin: 1.5rem auto 0;
+  animation: fadeDown 0.7s 0.3s ease both;
+}
+.hero-divider::before, .hero-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,134,10,0.5), transparent);
+}
+.hero-divider span { color: var(--gold-light); font-size: 16px; }
+.hero-stats {
+  display: flex; justify-content: center; gap: 3rem;
+  margin-top: 2.5rem; animation: fadeDown 0.7s 0.4s ease both;
+}
+.h-stat { text-align: center; }
+.h-stat-num { font-size: 1.8rem; font-weight: 700; color: var(--gold-light); font-family: 'Playfair Display', serif; }
+.h-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+/* SECTION BASE */
+.section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 2.5rem; }
+.section-tag { display: inline-block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.4rem); font-weight: 700; color: var(--text); }
+.section-head p { color: var(--muted); margin-top: 0.5rem; font-size: 15px; }
+
+/* FEATURES */
+.features-bg { background: var(--surface); }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
+.feat-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem 1.5rem;
+  text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.6s ease both;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(200,134,10,0.12); }
+.feat-icon {
+  width: 56px; height: 56px; background: var(--gold-dim);
+  border-radius: 14px; display: flex; align-items: center;
+  justify-content: center; font-size: 26px; margin: 0 auto 1rem;
+}
+.feat-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.feat-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* SERVICES */
+.services-bg { background: #1a1008; padding: 4rem 2rem; }
+.services-inner { max-width: 1100px; margin: 0 auto; }
+.services-bg .section-tag { color: var(--gold-light); }
+.services-bg .section-head h2 { color: #fff; }
+.services-bg .section-head p { color: rgba(255,255,255,0.5); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.service-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(200,134,10,0.2);
+  border-radius: 15px; padding: 1.75rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: background 0.2s, border-color 0.2s;
+}
+.service-card:hover { background: rgba(200,134,10,0.08); border-color: rgba(200,134,10,0.45); }
+.svc-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: rgba(200,134,10,0.3); line-height: 1; min-width: 36px; }
+.svc-content h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+.svc-content p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+.svc-badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 100px; margin-top: 8px; letter-spacing: 0.05em; }
+.svc-badge.green { background: rgba(46,125,50,0.25); color: #6fcf6f; }
+.svc-badge.amber { background: rgba(200,134,10,0.2); color: var(--gold-light); }
+
+/* ORDER SECTION */
+.order-section { background: #FFF5E4; padding: 4rem 2rem; }
+.order-inner { max-width: 620px; margin: 0 auto; }
+
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem; margin-bottom: 1.25rem;
+  position: relative; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(200,134,10,0.06);
+  animation: fadeUp 0.6s ease both;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+.form-sec-title {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.form-sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.field-group { display: grid; gap: 1rem; }
+.field-group.two { grid-template-columns: 1fr 1fr; }
+@media (max-width: 500px) { .field-group.two { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; font-weight: 500; }
+.field input, .field select {
+  background: #FFF8EE; border: 1.5px solid rgba(200,134,10,0.2);
+  border-radius: 10px; padding: 12px 16px;
+  color: var(--text); font-family: 'Outfit', sans-serif;
+  font-size: 15px; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+.field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,134,10,0.10); }
+.field input::placeholder { color: rgba(28,18,8,0.3); }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 10px; }
+.menu-item { position: relative; cursor: pointer; }
+.menu-item input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.menu-label {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 14px 10px; background: #FFF8EE;
+  border: 1.5px solid rgba(200,134,10,0.2); border-radius: 12px;
+  cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.menu-label:hover { border-color: var(--gold); background: var(--gold-dim); }
+.menu-item input:checked + .menu-label { border-color: var(--gold); background: rgba(200,134,10,0.12); box-shadow: 0 0 0 3px rgba(200,134,10,0.12); }
+.menu-icon { font-size: 28px; transition: transform 0.2s; }
+.menu-item input:checked + .menu-label .menu-icon { transform: scale(1.15); }
+.menu-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.menu-price { font-size: 11px; color: var(--gold); font-weight: 500; }
+.menu-check { position: absolute; top: 7px; right: 7px; width: 18px; height: 18px; background: var(--gold); border-radius: 50%; display: none; align-items: center; justify-content: center; }
+.menu-item input:checked ~ .menu-check { display: flex; }
+.menu-check svg { width: 10px; height: 10px; }
+
+.qty-control { display: flex; align-items: center; background: #FFF8EE; border: 1.5px solid rgba(200,134,10,0.25); border-radius: 10px; overflow: hidden; width: fit-content; }
+.qty-btn { width: 42px; height: 42px; background: none; border: none; color: var(--gold); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 300; transition: background 0.15s; }
+.qty-btn:hover { background: var(--gold-dim); }
+.qty-num { min-width: 44px; text-align: center; font-size: 16px; font-weight: 600; color: var(--text); border-left: 1px solid var(--border); border-right: 1px solid var(--border); line-height: 42px; }
+
+.payment-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+@media (max-width: 500px) { .payment-grid { grid-template-columns: 1fr; } }
+.pay-option { position: relative; }
+.pay-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pay-label { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border: 1.5px solid rgba(200,134,10,0.2); border-radius: 12px; cursor: pointer; transition: all 0.2s; text-align: center; background: #FFF8EE; }
+.pay-label:hover:not(.disabled) { border-color: var(--gold); background: var(--gold-dim); }
+.pay-label.disabled { opacity: 0.4; cursor: not-allowed; }
+.pay-option input:checked + .pay-label { border-color: var(--gold); background: rgba(200,134,10,0.12); box-shadow: 0 0 0 3px rgba(200,134,10,0.12); }
+.pay-icon { font-size: 24px; }
+.pay-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.pay-badge { font-size: 10px; padding: 2px 8px; border-radius: 100px; letter-spacing: 0.05em; font-weight: 600; }
+.pay-badge.available { background: rgba(46,125,50,0.15); color: #2E7D32; }
+.pay-badge.unavailable { background: rgba(0,0,0,0.06); color: var(--muted); }
+
+.submit-btn {
+  width: 100%; padding: 16px; background: var(--gold);
+  border: none; border-radius: 12px; color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.03em;
+  transition: all 0.2s; position: relative; overflow: hidden; margin-top: 0.5rem;
+}
+.submit-btn:hover { background: #A06A08; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,134,10,0.3); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+/* ✅ ORDER SUCCESS POPUP */
+.order-popup-overlay {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.order-popup-overlay.show { display: flex; }
+.order-popup {
+  background: #fff; border-radius: 20px; padding: 2rem;
+  max-width: 420px; width: 100%; text-align: center;
+  border: 2px solid var(--gold); animation: popIn 0.4s ease;
+}
+@keyframes popIn { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+.popup-icon { font-size: 52px; margin-bottom: 1rem; }
+.popup-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+.popup-sub { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+.popup-summary { background: #FFF8EE; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: left; margin-bottom: 1.5rem; font-size: 13px; line-height: 1.8; color: var(--text); }
+.popup-summary strong { color: var(--gold); }
+.popup-actions { display: flex; gap: 10px; flex-direction: column; }
+.popup-btn-wa {
+  background: #25D366; color: #fff; border: none; border-radius: 10px;
+  padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: background 0.2s;
+}
+.popup-btn-wa:hover { background: #1ebe5d; }
+.popup-btn-close {
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px; font-size: 14px; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: background 0.2s;
+}
+.popup-btn-close:hover { background: #f0f0f0; }
+
+/* STATUS CHIPS */
+.status-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.chip { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px; letter-spacing: 0.05em; }
+.chip.wa { background: rgba(37,211,102,0.15); color: #1a9e4f; }
+.chip.email { background: rgba(66,133,244,0.15); color: #2563eb; }
+.chip.sheet { background: rgba(52,168,83,0.15); color: #1a7a35; }
+.chip.pending { background: rgba(200,134,10,0.15); color: var(--gold); }
+
+/* FOOTER */
+footer { background: #1a1008; color: rgba(255,255,255,0.65); padding: 3.5rem 2rem 0; }
+.footer-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2.5rem; padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(200,134,10,0.15);
+}
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand .brand-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.6rem; }
+.footer-brand p { font-size: 13px; line-height: 1.7; max-width: 240px; }
+.footer-socials { display: flex; gap: 8px; margin-top: 1.2rem; }
+.soc-btn { width: 34px; height: 34px; border-radius: 8px; background: rgba(200,134,10,0.12); border: 1px solid rgba(200,134,10,0.2); display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: background 0.2s; }
+.soc-btn:hover { background: rgba(200,134,10,0.3); }
+.footer-col h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 8px; }
+.footer-col ul li a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 13.5px; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold-light); }
+.footer-bottom { max-width: 1100px; margin: 0 auto; padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+.credit { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+.credit strong { color: var(--gold-light); font-weight: 600; }
+
+@keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">🍽 Civilian <span>Restaurant</span></div>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="#services">Services</a>
+    <a href="#order">Order</a>
+    <a href="https://www.google.com" class="nav-cta">Exit →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-section" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Fresh Food Every Day ✦</div>
+    <h1 class="hero-title">Civilian<br><em>Restaurant</em></h1>
+    <p class="hero-sub">✨ Welcome to all of you — order fresh, eat happy ✨</p>
+    <div class="hero-divider"><span>✦</span></div>
+    <div class="hero-badge">✨ Owner: Montoo Jatav ✨</div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-num">500+</div><div class="h-stat-label">Daily Orders</div></div>
+      <div class="h-stat"><div class="h-stat-num">4.9★</div><div class="h-stat-label">Rating</div></div>
+      <div class="h-stat"><div class="h-stat-num">30 Min</div><div class="h-stat-label">Delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-bg" id="features">
+  <div class="section">
+    <div class="section-head">
+      <div class="section-tag">✦ Why Choose Us</div>
+      <h2>Our Features</h2>
+      <p>We don't just serve food — we serve an experience</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card" style="animation-delay:0s"><div class="feat-icon">⚡</div><h3>Fast Delivery</h3><p>Hot food at your door in under 30 minutes, guaranteed freshness every time.</p></div>
+      <div class="feat-card" style="animation-delay:0.1s"><div class="feat-icon">🌿</div><h3>Fresh Ingredients</h3><p>Locally sourced vegetables and spices — cooked fresh daily, never frozen.</p></div>
+      <div class="feat-card" style="animation-delay:0.2s"><div class="feat-icon">💰</div><h3>Pocket Friendly</h3><p>Wholesome meals starting at just ₹10. Quality food shouldn't cost a fortune.</p></div>
+      <div class="feat-card" style="animation-delay:0.3s"><div class="feat-icon">🍱</div><h3>Big Menu</h3><p>From chai to full thalis — a wide variety for every mood and appetite.</p></div>
+      <div class="feat-card" style="animation-delay:0.4s"><div class="feat-icon">🛡️</div><h3>Hygienic Kitchen</h3><p>Prepared in a clean, certified kitchen following all food safety standards.</p></div>
+      <div class="feat-card" style="animation-delay:0.5s"><div class="feat-icon">📞</div><h3>24/7 Support</h3><p>Have an issue? Our support team is always ready to help you anytime.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="services-bg" id="services">
+  <div class="services-inner">
+    <div class="section-head">
+      <div class="section-tag">✦ What We Offer</div>
+      <h2>Our Services</h2>
+      <p>Everything you need for a perfect meal experience</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="svc-num">01</div><div class="svc-content"><h3>Home Delivery</h3><p>Order online and get your food delivered to your doorstep anywhere in the city.</p><span class="svc-badge green">Active</span></div></div>
+      <div class="service-card"><div class="svc-num">02</div><div class="svc-content"><h3>Dine In</h3><p>Visit us and enjoy your meal in our cozy, welcoming dining area.</p><span class="svc-badge green">Active</span></div></div>
+      <div class="service-card"><div class="svc-num">03</div><div class="svc-content"><h3>Takeaway</h3><p>Order ahead and pick up your packed meal — skip the wait entirely.</p><span class="svc-badge green">Active</span></div></div>
+      <div class="service-card"><div class="svc-num">04</div><div class="svc-content"><h3>Catering / Bulk Orders</h3><p>Planning an event or office lunch? We handle bulk orders with full setup.</p><span class="svc-badge amber">On Request</span></div></div>
+      <div class="service-card"><div class="svc-num">05</div><div class="svc-content"><h3>Monthly Tiffin Plan</h3><p>Subscribe to our daily tiffin service — fresh lunch and dinner every day.</p><span class="svc-badge amber">Coming Soon</span></div></div>
+      <div class="service-card"><div class="svc-num">06</div><div class="svc-content"><h3>Special Diet Menu</h3><p>Jain, diabetic-friendly, and low-oil meals — we care about your health.</p><span class="svc-badge amber">Coming Soon</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="order-section" id="order">
+  <div class="order-inner">
+    <div class="section-head" style="margin-bottom:2rem;">
+      <div class="section-tag">✦ Place Your Order</div>
+      <h2>Order Now</h2>
+      <p>Fill in your details and we'll be at your door soon</p>
+    </div>
+
+    <div class="card">
+      <div class="form-sec-title">Your Details</div>
+      <div class="field-group">
+        <div class="field"><label for="name">Full Name</label><input type="text" id="name" placeholder="Aapka naam"></div>
+        <div class="field"><label for="mobile">Mobile Number</label><input type="tel" id="mobile" placeholder="10 digit number" maxlength="10"></div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay:0.1s">
+      <div class="form-sec-title">Delivery Address</div>
+      <div class="field-group">
+        <div class="field"><label>Flat / Apartment</label><input type="text" id="flat" placeholder="Flat / Apartment number"></div>
+        <div class="field"><label>Street / Area</label><input type="text" id="street" placeholder="Mohalla / Colony"></div>
+        <div class="field-group two">
+          <div class="field"><label>City</label><input type="text" id="city" placeholder="Indore" value="Indore"></div>
+          <div class="field"><label>State</label><input type="text" id="state" placeholder="MP" value="MP"></div>
+        </div>
+        <div class="field"><label>Pincode</label><input type="number" id="pincode" placeholder="452001"></div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay:0.2s">
+      <div class="form-sec-title">Choose Items</div>
+      <div class="menu-grid" id="menu-item">
+        <div class="menu-item"><input type="checkbox" id="m-tea" name="menu" value="Chai - ₹15"><label class="menu-label" for="m-tea"><span class="menu-icon">☕</span><span class="menu-name">Chai</span><span class="menu-price">₹15</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-coffee" name="menu" value="Coffee - ₹20"><label class="menu-label" for="m-coffee"><span class="menu-icon">🍵</span><span class="menu-name">Coffee</span><span class="menu-price">₹20</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-vadapav" name="menu" value="Vada Pav - ₹30"><label class="menu-label" for="m-vadapav"><span class="menu-icon">🍔</span><span class="menu-name">Vada Pav</span><span class="menu-price">₹30</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-momos" name="menu" value="Momos - ₹60"><label class="menu-label" for="m-momos"><span class="menu-icon">🥟</span><span class="menu-name">Momos</span><span class="menu-price">₹60</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-samosa" name="menu" value="Samosa - ₹15"><label class="menu-label" for="m-samosa"><span class="menu-icon">🔺</span><span class="menu-name">Samosa</span><span class="menu-price">₹15</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-vegthali" name="menu" value="Veg Thali - ₹120"><label class="menu-label" for="m-vegthali"><span class="menu-icon">🍛</span><span class="menu-name">Veg Thali</span><span class="menu-price">₹120</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-nonveg" name="menu" value="Non-Veg Thali - ₹160"><label class="menu-label" for="m-nonveg"><span class="menu-icon">🍗</span><span class="menu-name">Non-Veg Thali</span><span class="menu-price">₹160</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-daal" name="menu" value="Daal Chawal - ₹80"><label class="menu-label" for="m-daal"><span class="menu-icon">🥘</span><span class="menu-name">Daal Chawal</span><span class="menu-price">₹80</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+        <div class="menu-item"><input type="checkbox" id="m-roti" name="menu" value="Roti - ₹10"><label class="menu-label" for="m-roti"><span class="menu-icon">🫓</span><span class="menu-name">Roti</span><span class="menu-price">₹10</span></label><div class="menu-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <div class="form-sec-title" style="margin-bottom:1rem;">Quantity</div>
+        <div class="qty-control">
+          <button class="qty-btn" id="qty-minus">−</button>
+          <div class="qty-num" id="qty-display">1</div>
+          <button class="qty-btn" id="qty-plus">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay:0.3s">
+      <div class="form-sec-title">Payment Method</div>
+      <div class="payment-grid">
+        <div class="pay-option"><input type="radio" name="payment" id="cod" value="Cash on Delivery" checked><label class="pay-label" for="cod"><span class="pay-icon">💵</span><span class="pay-name">Cash on Delivery</span><span class="pay-badge available">Available</span></label></div>
+        <div class="pay-option"><input type="radio" name="payment" id="netbanking" value="Net Banking" disabled><label class="pay-label disabled" for="netbanking"><span class="pay-icon">🏦</span><span class="pay-name">Net Banking</span><span class="pay-badge unavailable">Coming Soon</span></label></div>
+        <div class="pay-option"><input type="radio" name="payment" id="card" value="Card" disabled><label class="pay-label disabled" for="card"><span class="pay-icon">💳</span><span class="pay-name">Card</span><span class="pay-badge unavailable">Coming Soon</span></label></div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay:0.4s">
+      <button class="submit-btn" id="submit-btn" onclick="placeOrder()">🛒 Place Order Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ ORDER SUCCESS POPUP -->
+<div class="order-popup-overlay" id="order-popup">
+  <div class="order-popup">
+    <div class="popup-icon">🎉</div>
+    <div class="popup-title">Order Received!</div>
+    <div class="status-chips" id="status-chips"></div>
+    <div class="popup-sub">Aapka order mil gaya! Neeche WhatsApp button dabao — apna order confirm karo aur hum turant taiyar karte hain.</div>
+    <div class="popup-summary" id="popup-summary"></div>
+    <div class="popup-actions">
+      <button class="popup-btn-wa" id="wa-confirm-btn">📲 WhatsApp pe Order Bhejo (Confirm karo)</button>
+      <button class="popup-btn-close" onclick="closePopup()">✓ Done — Close karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">🍽 Civilian Restaurant</div>
+      <p>Serving hot, fresh, and affordable meals to the people of Indore. Every order made with love and care.</p>
+      <div class="footer-socials">
+        <div class="soc-btn">📘</div>
+        <div class="soc-btn">📸</div>
+        <div class="soc-btn">🐦</div>
+        <div class="soc-btn">▶️</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#order">Order Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Home Delivery</a></li>
+        <li><a href="#">Dine In</a></li>
+        <li><a href="#">Takeaway</a></li>
+        <li><a href="#">Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Indore, MP</a></li>
+        <li><a href="#">📞 8959893124</a></li>
+        <li><a href="#">✉️ <span class="__cf_email__" data-cfemail="b9dad0cfd0d5d0d8d7f9dfd6d6dd97d0d7">[email&#160;protected]</span></a></li>
+        <li><a href="#">⏰ 7 AM – 11 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="credit">© 2026 Civilian Restaurant. All rights reserved.<br>by <strong>Montoo Jatav</strong></p>
+    <p class="credit">Designed &amp; Developed by <strong>Montoo Jatav</strong> ✦</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ============================================================
+// ✅ STEP 1: APNA WHATSAPP NUMBER YAHAN DAALO (with country code)
+// ============================================================
+const OWNER_WHATSAPP = "918959893124"; // 91 = India code + aapka number
+
+// ============================================================
+// ✅ STEP 2: EMAILJS SETUP
+// Signup: https://www.emailjs.com (FREE - 200 emails/month)
+// Iske baad apna Service ID, Template ID, Public Key daalo
+// ============================================================
+const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";   // e.g. "service_abc123"
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";  // e.g. "template_xyz789"
+const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";   // e.g. "aBcDeFgHiJ..."
+const OWNER_EMAIL         = "civilian@food.in";   // Aapka email yahan daalo
+
+// ============================================================
+// ✅ STEP 3: GOOGLE SHEETS SETUP
+// Script URL Google Apps Script se milega (neeche instructions)
+// ============================================================
+const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL"; // e.g. "https://script.google.com/macros/s/.../exec"
+
+// ============================================================
+
+// EmailJS initialize
+if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+}
+
+let qty = 1;
+document.getElementById('qty-minus').addEventListener('click', () => {
+  if (qty > 1) { qty--; document.getElementById('qty-display').textContent = qty; }
+});
+document.getElementById('qty-plus').addEventListener('click', () => {
+  qty++; document.getElementById('qty-display').textContent = qty;
+});
+
+let currentOrderText = "";
+let currentOrderData = {};
+
+function placeOrder() {
+  const name    = document.getElementById('name').value.trim();
+  const mobile  = document.getElementById('mobile').value.trim();
+  const flat    = document.getElementById('flat').value.trim();
+  const street  = document.getElementById('street').value.trim();
+  const city    = document.getElementById('city').value.trim();
+  const state   = document.getElementById('state').value.trim();
+  const pincode = document.getElementById('pincode').value.trim();
+  const items   = [...document.querySelectorAll('input[name="menu"]:checked')].map(el => el.value);
+  const payment = document.querySelector('input[name="payment"]:checked')?.value || "Cash on Delivery";
+  const btn     = document.getElementById('submit-btn');
+  const now     = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+  // Validation
+  if (!name || !mobile || items.length === 0) {
+    btn.style.background = '#e53935';
+    btn.textContent = '⚠ Naam, Mobile aur koi item zaroor select karo!';
+    setTimeout(() => { btn.style.background = ''; btn.textContent = '🛒 Place Order Now'; }, 3000);
+    return;
+  }
+  if (mobile.length < 10) {
+    btn.style.background = '#e53935';
+    btn.textContent = '⚠ Sahi mobile number daalo (10 digits)!';
+    setTimeout(() => { btn.style.background = ''; btn.textContent = '🛒 Place Order Now'; }, 3000);
+    return;
+  }
+
+  const address = [flat, street, city, state, pincode].filter(Boolean).join(', ');
+  const orderID = 'ORD' + Date.now().toString().slice(-6);
+
+  // Order text (WhatsApp ke liye)
+  currentOrderText =
+`🍽️ *NEW ORDER — Civilian Restaurant*
+━━━━━━━━━━━━━━━━━━━
+🆔 *Order ID:* ${orderID}
+⏰ *Time:* ${now}
+━━━━━━━━━━━━━━━━━━━
+👤 *Customer:* ${name}
+📱 *Mobile:* ${mobile}
+📍 *Address:* ${address}
+━━━━━━━━━━━━━━━━━━━
+🛒 *Items:*
+${items.map(i => `  • ${i}`).join('\n')}
+🔢 *Quantity:* ${qty}
+💳 *Payment:* ${payment}
+━━━━━━━━━━━━━━━━━━━
+Please confirm this order ✅`;
+
+  currentOrderData = { orderID, name, mobile, address, items: items.join(' | '), qty, payment, time: now };
+
+  // Popup mein summary dikhao
+  document.getElementById('popup-summary').innerHTML =
+    `<strong>Order ID:</strong> ${orderID}<br>
+     <strong>Naam:</strong> ${name}<br>
+     <strong>Mobile:</strong> ${mobile}<br>
+     <strong>Items:</strong> ${items.join(', ')}<br>
+     <strong>Quantity:</strong> ${qty}<br>
+     <strong>Payment:</strong> ${payment}<br>
+     <strong>Address:</strong> ${address || '(Not provided)'}`;
+
+  // WhatsApp button set karo
+  document.getElementById('wa-confirm-btn').onclick = function() {
+    const waURL = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(currentOrderText)}`;
+    window.open(waURL, '_blank');
+    updateChip('wa', '✅ WhatsApp', 'wa');
+  };
+
+  // Status chips
+  const chipsDiv = document.getElementById('status-chips');
+  chipsDiv.innerHTML = `
+    <span class="chip wa" id="chip-wa">📲 WhatsApp</span>
+    <span class="chip email pending" id="chip-email">📧 Email...</span>
+    <span class="chip sheet pending" id="chip-sheet">📊 Sheet...</span>`;
+
+  // Popup dikhao
+  document.getElementById('order-popup').classList.add('show');
+  btn.disabled = true;
+
+  // ✅ Email bhejo (EmailJS)
+  sendEmail(currentOrderData);
+
+  // ✅ Google Sheet mein save karo
+  saveToSheet(currentOrderData);
+}
+
+// ── EMAIL ───────────────────────────────────────────────────
+function sendEmail(data) {
+  if (EMAILJS_SERVICE_ID === "YOUR_SERVICE_ID") {
+    updateChip('email', '⚙ Email (Setup needed)', 'pending');
+    return;
+  }
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    to_email:    OWNER_EMAIL,
+    order_id:    data.orderID,
+    customer:    data.name,
+    mobile:      data.mobile,
+    address:     data.address,
+    items:       data.items,
+    quantity:    data.qty,
+    payment:     data.payment,
+    order_time:  data.time
+  }).then(() => {
+    updateChip('email', '✅ Email Sent', 'email');
+  }).catch(() => {
+    updateChip('email', '❌ Email Failed', 'pending');
+  });
+}
+
+// ── GOOGLE SHEET ─────────────────────────────────────────────
+function saveToSheet(data) {
+  if (GOOGLE_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL") {
+    updateChip('sheet', '⚙ Sheet (Setup needed)', 'pending');
+    return;
+  }
+  const params = new URLSearchParams({
+    orderID:  data.orderID,
+    name:     data.name,
+    mobile:   data.mobile,
+    address:  data.address,
+    items:    data.items,
+    qty:      data.qty,
+    payment:  data.payment,
+    time:     data.time
+  });
+  // no-cors mode — GitHub Pages + Google Apps Script ke liye zaroori
+  fetch(`${GOOGLE_SCRIPT_URL}?${params}`, { mode: 'no-cors' })
+    .then(() => { updateChip('sheet', '✅ Sheet Saved', 'sheet'); })
+    .catch(() => { updateChip('sheet', '❌ Sheet Failed', 'pending'); });
+}
+
+function updateChip(id, text, cls) {
+  const el = document.getElementById(`chip-${id}`);
+  if (el) { el.textContent = text; el.className = `chip ${cls}`; }
+}
+
+function closePopup() {
+  document.getElementById('order-popup').classList.remove('show');
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = false;
+  btn.textContent = '🛒 Place Order Now';
+  // Form reset
+  document.getElementById('name').value = '';
+  document.getElementById('mobile').value = '';
+  document.getElementById('flat').value = '';
+  document.getElementById('street').value = '';
+  document.getElementById('pincode').value = '';
+  document.querySelectorAll('input[name="menu"]').forEach(cb => cb.checked = false);
+  qty = 1;
+  document.getElementById('qty-display').textContent = '1';
+}
+
+document.querySelectorAll('.nav-links a[href^="#"]').forEach(a =>
